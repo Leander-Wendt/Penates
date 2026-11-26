@@ -42,6 +42,7 @@
     "note": "Notiz",
     "status": "Status",
     "select": "Auswählen",
+    "selectAll": "Alle auswählen",
     "uploadImage": "Bild hochladen",
     "removeImage": "Bild entfernen",
     "changeImage": "Bild ändern"
@@ -98,7 +99,9 @@
     "noImage": "Kein Bild",
     "viewToggleLabel": "Ansicht",
     "cardView": "Karten",
-    "listView": "Liste"
+    "listView": "Liste",
+    "exportCsv": "CSV exportieren",
+    "exportXlsx": "XLSX exportieren"
   },
   "users": {
     "title": "Benutzer",

@@ -125,4 +125,90 @@ describe('ItemListView', () => {
     const results = await axe(wrapper.element, { rules: { region: { enabled: false } } })
     expect(results).toHaveNoViolations()
   })
+
+  it('has select all checkbox in list view header', async () => {
+    const authStore = useAuthStore()
+    authStore.token = 'jwt'
+    authStore.role = 'student'
+    const router = makeRouter()
+    await router.push('/items')
+    await router.isReady()
+    const wrapper = mount(ItemListView, { global: { plugins: [i18n, router] } })
+    await flushPromises()
+
+    const selectAllCheckbox = wrapper.find('.bg-brut-yellow input[type="checkbox"]')
+    expect(selectAllCheckbox.exists()).toBe(true)
+  })
+
+  it('selects all items when clicking the select all checkbox', async () => {
+    const authStore = useAuthStore()
+    authStore.token = 'jwt'
+    authStore.role = 'student'
+    const router = makeRouter()
+    await router.push('/items')
+    await router.isReady()
+    const wrapper = mount(ItemListView, { global: { plugins: [i18n, router] } })
+    await flushPromises()
+
+    const selectAllCheckbox = wrapper.find('.bg-brut-yellow input[type="checkbox"]')
+    expect(selectAllCheckbox.exists()).toBe(true)
+
+    await selectAllCheckbox.setValue(true)
+    await flushPromises()
+
+    const itemCheckboxes = wrapper.findAll('input[type="checkbox"]')
+    expect(itemCheckboxes).toHaveLength(2)
+    expect(itemCheckboxes[1].element.checked).toBe(true)
+  })
+
+  it('deselects all items when unchecking the select all checkbox', async () => {
+    const authStore = useAuthStore()
+    authStore.token = 'jwt'
+    authStore.role = 'student'
+    const router = makeRouter()
+    await router.push('/items')
+    await router.isReady()
+    const wrapper = mount(ItemListView, { global: { plugins: [i18n, router] } })
+    await flushPromises()
+
+    const selectAllCheckbox = wrapper.find('.bg-brut-yellow input[type="checkbox"]')
+    const checkboxes = wrapper.findAll('input[type="checkbox"]')
+    const itemCheckbox = checkboxes[1]
+
+    await selectAllCheckbox.setValue(true)
+    await flushPromises()
+
+    expect(itemCheckbox.element.checked).toBe(true)
+
+    await selectAllCheckbox.setValue(false)
+    await flushPromises()
+
+    expect(itemCheckbox.element.checked).toBe(false)
+  })
+
+  it('renders CSV export button for all users', async () => {
+    const authStore = useAuthStore()
+    authStore.token = 'jwt'
+    authStore.role = 'student'
+    const router = makeRouter()
+    await router.push('/items')
+    await router.isReady()
+    const wrapper = mount(ItemListView, { global: { plugins: [i18n, router] } })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Export CSV')
+  })
+
+  it('renders XLSX export button for all users', async () => {
+    const authStore = useAuthStore()
+    authStore.token = 'jwt'
+    authStore.role = 'student'
+    const router = makeRouter()
+    await router.push('/items')
+    await router.isReady()
+    const wrapper = mount(ItemListView, { global: { plugins: [i18n, router] } })
+    await flushPromises()
+
+    expect(wrapper.text()).toContain('Export XLSX')
+  })
 })

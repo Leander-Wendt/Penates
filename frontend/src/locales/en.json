@@ -42,6 +42,7 @@
     "note": "Note",
     "status": "Status",
     "select": "Select",
+    "selectAll": "Select all",
     "uploadImage": "Upload image",
     "removeImage": "Remove image",
     "changeImage": "Change image"
@@ -98,7 +99,9 @@
     "noImage": "No image",
     "viewToggleLabel": "View as",
     "cardView": "Cards",
-    "listView": "List"
+    "listView": "List",
+    "exportCsv": "Export CSV",
+    "exportXlsx": "Export XLSX"
   },
   "users": {
     "title": "Users",

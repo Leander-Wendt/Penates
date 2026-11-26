@@ -7,6 +7,7 @@ import BaseButton from '@/components/common/BaseButton.vue'
 import ItemCard from '@/components/items/ItemCard.vue'
 import ItemListRow from '@/components/items/ItemListRow.vue'
 import ItemSearchFilter from '@/components/items/ItemSearchFilter.vue'
+import { exportItemsToCsv, exportItemsToXlsx } from '@/utils/exportItems'
 import { useAuth } from '@/composables/useAuth'
 import { useItemsStore } from '@/stores/items'
 
@@ -49,6 +50,22 @@ const categories = computed(() =>
   Array.from(new Set(store.items.map((item) => item.category).filter(Boolean))),
 )
 
+const allItemsSelected = computed(() =>
+  store.items.length > 0 && selectedItems.value.length === store.items.length,
+)
+
+const someItemsSelected = computed(() =>
+  selectedItems.value.length > 0 && selectedItems.value.length < store.items.length,
+)
+
+function toggleAllItems(checked: boolean): void {
+  if (checked) {
+    selectedItems.value = store.items.map((item) => item.inventoryNumber)
+  } else {
+    selectedItems.value = []
+  }
+}
+
 let debounceHandle: ReturnType<typeof setTimeout> | undefined
 
 function updateSearchTerm(value: string): void {
@@ -77,6 +94,14 @@ onBeforeUnmount(() => {
 function goToCreate(): void {
   router.push('/items/new')
 }
+
+function exportToCsv(): void {
+  exportItemsToCsv(store.items)
+}
+
+async function exportToXlsx(): Promise<void> {
+  await exportItemsToXlsx(store.items)
+}
 </script>
 
 <template>
@@ -84,6 +109,12 @@ function goToCreate(): void {
     <div class="flex items-center justify-between">
       <h1>{{ t('items.title') }}</h1>
       <div class="flex gap-2">
+        <BaseButton @click="exportToCsv">
+          {{ t('items.exportCsv') }}
+        </BaseButton>
+        <BaseButton @click="exportToXlsx">
+          {{ t('items.exportXlsx') }}
+        </BaseButton>
         <BaseButton
           v-if="hasRole(['student']) && selectedItems.length > 0"
           @click="createLoanRequest"
@@ -168,7 +199,16 @@ function goToCreate(): void {
       <div
         class="grid grid-cols-7 gap-3 border-b-3 border-brut-black bg-brut-yellow px-3 py-2 font-extrabold uppercase tracking-tight"
       >
-        <p>{{ t('common.select') }}</p>
+        <div class="flex h-full items-center justify-center">
+          <input
+            type="checkbox"
+            :checked="allItemsSelected"
+            :indeterminate="someItemsSelected"
+            :aria-label="t('common.selectAll')"
+            class="h-5 w-5 border-3 border-brut-black bg-brut-white appearance-none checked:bg-brut-yellow checked:border-brut-black focus:outline-none focus:ring-0 transition-colors cursor-pointer"
+            @change="toggleAllItems(($event.target as HTMLInputElement).checked)"
+          />
+        </div>
         <p>{{ t('items.inventoryNumber') }}</p>
         <p>{{ t('common.name') }}</p>
         <p>{{ t('common.category') }}</p>
