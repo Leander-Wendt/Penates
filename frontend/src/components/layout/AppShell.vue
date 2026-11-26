@@ -13,9 +13,11 @@ const { t } = useI18n()
 
 <template>
   <a href="#main-content" class="skip-link">{{ t('app.skipToContent') }}</a>
-  <NavBar />
-  <main id="main-content" tabindex="-1" class="mx-auto max-w-5xl px-4 py-6">
-    <RouterView />
-  </main>
-  <Footer />
+  <div class="flex flex-col min-h-screen">
+    <NavBar />
+    <main id="main-content" tabindex="-1" class="flex-1 mx-auto max-w-[80%] px-4 py-6">
+      <RouterView />
+    </main>
+    <Footer class="mt-auto" />
+  </div>
 </template>

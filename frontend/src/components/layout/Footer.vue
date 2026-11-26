@@ -8,8 +8,8 @@ const { t } = useI18n()
 </script>
 
 <template>
-  <footer class="border-t-3 border-brut-black bg-brut-white px-4 py-3">
-    <div class="mx-auto max-w-5xl flex justify-end">
+  <footer class="w-full border-t-3 border-brut-black bg-brut-white px-4 py-3">
+    <div class="mx-auto max-w-[80%] flex justify-end">
       <a
         href="https://github.com/Leander-Wendt/Penates"
         target="_blank"
