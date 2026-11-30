@@ -48,6 +48,9 @@ backend/uploads/*
 certs/*
 !certs/.gitkeep
 
+# Dev stack logs from 'make dev'
+.dev-logs/
+
 # Editor/IDE
 .vscode/
 .idea/
